@@ -1,0 +1,5 @@
+service: reporting-aggregator
+organization: omnisphere-inc
+version: 1.0.0
+dependencies:
+  - reconciliation-service
