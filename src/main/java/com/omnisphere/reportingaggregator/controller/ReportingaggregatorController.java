@@ -3,7 +3,7 @@ package com.omnisphere.reportingaggregator.controller;
 import org.springframework.web.bind.annotation.*;
 import com.omnisphere.reportingaggregator.client.ReconciliationClient;
 @RestController
-@RequestMapping("/reportingaggregator")
+@RequestMapping("/v2")
 public class ReportingaggregatorController {
     private final ReconciliationClient reconciliationClient;
     public ReportingaggregatorController(ReconciliationClient reconciliationClient) {
@@ -12,6 +12,6 @@ public class ReportingaggregatorController {
 
     @GetMapping("/{id}")
     public String getReportingaggregator(@PathVariable String id) {
-        String reconciliationData = reconciliationClient.fetchReconciliation(id);        return "reporting-aggregator data for ID: " + id;
+        String reconciliationData = reconciliationClient.fetchReconciliation(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
