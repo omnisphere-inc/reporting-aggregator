@@ -10,7 +10,7 @@ public class ReconciliationClient {
 
     public String fetchReconciliation(String id) {
         return client.get()
-                .uri("/reconciliation/" + id)
+                .uri("/v2/reconciliation/" + id)
                 .retrieve()
                 .bodyToMono(String.class)
                 .block();
